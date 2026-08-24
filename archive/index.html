@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giggles Photography</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            pink: '#E1529D',
+                            orange: '#FAA621',
+                            purple: '#5C62AC',
+                            blue: '#00B4ED',
+                            green: '#2FA74E',
+                            beige: '#CBB295',
+                            gray: '#58595B'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        display: ['"Belgates Regular"', 'cursive', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Font Implementation */
+        @font-face {
+            font-family: 'Belgates Regular';
+            src: url('path-to-your-font/Belgates-Regular.woff2') format('woff2'),
+                 url('path-to-your-font/Belgates-Regular.woff') format('woff');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-sans text-brand-gray bg-[#FAFAFA] antialiased">
+
+    <nav class="absolute top-0 left-0 w-full z-50 py-6 px-6 md:px-12 flex justify-between items-center bg-white shadow-sm">
+        <div class="w-48 md:w-64">
+            <img src="logo.jpg" alt="Giggles Photography Logo" class="w-full h-auto object-contain">
+        </div>
+        <div class="hidden md:flex space-x-6 text-sm font-semibold tracking-wide">
+            <a href="#location" class="hover:text-brand-green transition-colors">Find Us</a>
+            <a href="#portfolio" class="hover:text-brand-blue transition-colors">Sneak Peek</a>
+        </div>
+    </nav>
+
+    <header class="relative w-full min-h-screen flex items-center justify-center overflow-hidden bg-brand-beige/20 pb-12 pt-32">
+        <img src="hero.jpg" 
+             alt="Giggles Studio" 
+             class="absolute inset-0 w-full h-full object-cover opacity-20 object-top">
+        
+        <div class="relative z-10 text-center px-6 max-w-3xl mx-auto">
+            <h1 class="font-display text-5xl md:text-7xl text-brand-purple mb-6 leading-tight">
+                Follow the <span class="text-brand-pink">Giggles.</span>
+            </h1>
+            <p class="text-lg md:text-xl font-light mb-10 text-brand-gray/90">
+                Professional photography that pops up where you are. From playful kids' sessions to timeless family portraits, we make capturing memories effortless, fun, and affordable.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+                <a href="https://www.instagram.com/gigglespopupstudio" target="_blank" rel="noopener noreferrer" 
+                   class="flex items-center justify-center w-full sm:w-auto px-8 py-4 bg-brand-pink text-white rounded-full font-semibold hover:bg-[#c9458a] hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+                    <svg class="w-6 h-6 mr-3" fill="currentColor" viewBox="0 0 24 24">
+                        <path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" />
+                    </svg>
+                    Follow on Instagram
+                </a>
+                
+                <a href="https://www.facebook.com/share/1Fiot33spR/" target="_blank" rel="noopener noreferrer" 
+                   class="flex items-center justify-center w-full sm:w-auto px-8 py-4 bg-brand-blue text-white rounded-full font-semibold hover:bg-[#009bc2] hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+                    <svg class="w-6 h-6 mr-3" fill="currentColor" viewBox="0 0 24 24">
+                        <path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" />
+                    </svg>
+                    Join us on Facebook
+                </a>
+            </div>
+            
+            <a href="#location" class="inline-block text-brand-gray border-b border-brand-gray hover:text-brand-green hover:border-brand-green transition-colors mt-4">
+                Scroll down to see our current location
+            </a>
+        </div>
+    </header>
+
+    <section id="location" class="py-24 px-6 md:px-12 bg-white">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-10">
+                <h2 class="font-display text-4xl text-brand-green mb-4">Where Are We Now?</h2>
+                <p class="text-lg font-light text-brand-gray/80 max-w-2xl mx-auto">
+                    Our pop-up studio moves around to bring the fun directly to you! Follow us on social media to find out where we are popping up next.
+                </p>
+            </div>
+           
+        </div>
+    </section>
+
+    <section id="services" class="py-20 px-6 md:px-12 bg-brand-beige/10 text-center">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="font-display text-3xl text-brand-purple mb-10">What We Do</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-6 bg-white rounded-2xl shadow-sm">
+                    <h3 class="font-semibold text-lg mb-2 text-brand-pink">Newborns</h3>
+                    <p class="text-sm font-light text-brand-gray/80">Gentle, pure, and timeless captures.</p>
+                </div>
+                <div class="p-6 bg-white rounded-2xl shadow-sm">
+                    <h3 class="font-semibold text-lg mb-2 text-brand-orange">Kids & Siblings</h3>
+                    <p class="text-sm font-light text-brand-gray/80">Silly smiles and sweet moments shared together.</p>
+                </div>
+                <div class="p-6 bg-white rounded-2xl shadow-sm">
+                    <h3 class="font-semibold text-lg mb-2 text-brand-blue">Families</h3>
+                    <p class="text-sm font-light text-brand-gray/80">Fun and beautiful moments with the crew.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="py-24 px-0 md:px-12 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="font-display text-4xl text-center text-brand-pink mb-2 md:mb-12">Portfolio Sneak Peek</h2>
+            
+            <div class="text-center mb-8 md:hidden text-brand-gray/50 text-sm flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                Swipe to explore
+            </div>
+
+            <div class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-4 px-6 md:px-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible pb-8 md:pb-0">
+                
+                <div class="snap-center shrink-0 w-[85vw] sm:w-[60vw] md:w-auto relative overflow-hidden rounded-xl shadow-md h-72 md:h-80 group">
+                    <img src="newborn.jpg" alt="Newborn Photo" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-in-out">
+                </div>
+                
+                <div class="snap-center shrink-0 w-[85vw] sm:w-[60vw] md:w-auto relative overflow-hidden rounded-xl shadow-md h-72 md:h-80 group">
+                    <img src="kids.jpg" alt="Kids Photo" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-in-out">
+                </div>
+                
+                <div class="snap-center shrink-0 w-[85vw] sm:w-[60vw] md:w-auto relative overflow-hidden rounded-xl shadow-md h-72 md:h-80 group">
+                    <img src="family.jpg" alt="Family Photo" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-in-out">
+                </div>
+
+            </div>
+            
+            <div class="text-center mt-8 md:mt-12">
+                 <a href="https://www.instagram.com/gigglespopupstudio" target="_blank" class="inline-flex items-center text-brand-purple font-semibold hover:text-brand-pink transition-colors">
+                    See more on our Instagram 
+                    <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                 </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white py-8 px-6 border-t border-gray-100 text-center">
+        <div class="max-w-4xl mx-auto">
+            <p class="text-sm font-light text-brand-gray/60">
+                © <span id="year"></span> Giggles Photography. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

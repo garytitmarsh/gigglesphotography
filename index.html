@@ -1,193 +1,713 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Giggles Photography</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giggles Photography: Pop-Up Portraits That Become Keepsakes</title>
+<meta name="description" content="Giggles Photography is a pop-up portrait studio bringing professional newborn, kids' and family photography to your local shopping centre. Real prints, real memories.">
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            pink: '#E1529D',
-                            orange: '#FAA621',
-                            purple: '#5C62AC',
-                            blue: '#00B4ED',
-                            green: '#2FA74E',
-                            beige: '#CBB295',
-                            gray: '#58595B'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Montserrat', 'sans-serif'],
-                        display: ['"Belgates Regular"', 'cursive', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Caveat:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <style>
-        /* Custom Font Implementation */
-        @font-face {
-            font-family: 'Belgates Regular';
-            src: url('path-to-your-font/Belgates-Regular.woff2') format('woff2'),
-                 url('path-to-your-font/Belgates-Regular.woff') format('woff');
-            font-weight: normal;
-            font-style: normal;
-        }
+<style>
+  :root{
+    --cream:#FBF8F3;
+    --paper:#FFFFFF;
+    --ink:#312F35;
+    --body:#58595B;
+    --pink:#E1529D;
+    --orange:#FAA621;
+    --purple:#5C62AC;
+    --blue:#00B4ED;
+    --green:#2FA74E;
+    --beige:#CBB295;
+    --beige-wash:#F6EFE7;
+    --line: rgba(49,47,53,0.12);
+    --shadow: 0 18px 40px -18px rgba(49,47,53,0.28);
+  }
 
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-    </style>
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--body);
+    font-family:'Montserrat',sans-serif;
+    font-weight:400;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    color:var(--ink);
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+
+  .eyebrow{
+    font-family:'Montserrat',sans-serif;
+    font-weight:600;
+    font-size:0.72rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--pink);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:26px;height:1px;
+    background:var(--pink);
+    display:inline-block;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:15px 30px;
+    border-radius:100px;
+    font-family:'Montserrat',sans-serif;
+    font-weight:600;
+    font-size:0.92rem;
+    letter-spacing:0.01em;
+    transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, background .25s ease, color .25s ease;
+    border:1.5px solid transparent;
+    cursor:pointer;
+  }
+  .btn svg{width:19px;height:19px;flex-shrink:0;}
+  .btn-pink{background:var(--pink); color:#fff;}
+  .btn-pink:hover{transform:translateY(-3px); box-shadow:0 16px 30px -12px rgba(225,82,157,0.55);}
+  .btn-outline{background:transparent; color:var(--ink); border-color:var(--line);}
+  .btn-outline:hover{transform:translateY(-3px); border-color:var(--blue); color:var(--blue); box-shadow:0 16px 30px -16px rgba(0,180,237,0.4);}
+  .btn-blue{background:var(--blue); color:#fff;}
+  .btn-blue:hover{transform:translateY(-3px); box-shadow:0 16px 30px -12px rgba(0,180,237,0.5);}
+
+  /* ---------- Nav ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:100;
+    background:rgba(251,248,243,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px;
+  }
+  .nav-logo img{height:44px; width:auto;}
+  .nav-links{display:flex; align-items:center; gap:34px;}
+  .nav-links a{
+    font-size:0.86rem; font-weight:500; color:var(--ink);
+    position:relative; padding:4px 0;
+  }
+  .nav-links a:not(.btn)::after{
+    content:'';
+    position:absolute; left:0; bottom:0;
+    width:0%; height:2px; background:var(--pink);
+    transition:width .3s ease;
+  }
+  .nav-links a:not(.btn):hover::after{width:100%;}
+  .nav-cta{display:flex; align-items:center; gap:14px;}
+  .nav-links .btn{padding:11px 22px; font-size:0.82rem;}
+  .nav-toggle{display:none;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding:88px 0 100px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:'';
+    position:absolute; top:-220px; right:-160px;
+    width:560px; height:560px; border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, rgba(225,82,157,0.14), rgba(225,82,157,0) 70%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:64px;
+    align-items:center;
+    position:relative;
+  }
+  .hero-tag{
+    display:inline-block;
+    font-family:'Caveat',cursive;
+    font-size:1.35rem;
+    color:var(--purple);
+    background:#fff;
+    border:1.5px dashed var(--purple);
+    padding:6px 20px 8px;
+    border-radius:100px;
+    transform:rotate(-2deg);
+    margin-bottom:26px;
+  }
+  .hero h1{
+    font-size:clamp(2.5rem, 4.6vw, 3.7rem);
+    font-weight:500;
+    line-height:1.12;
+    margin-bottom:26px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--pink);
+    font-weight:500;
+  }
+  .hero p.lede{
+    font-size:1.1rem;
+    max-width:490px;
+    margin-bottom:36px;
+    color:var(--body);
+  }
+  .hero-ctas{display:flex; flex-wrap:wrap; gap:16px; margin-bottom:38px;}
+  .hero-scroll{
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:0.86rem; font-weight:500; color:var(--ink);
+    border-bottom:1px solid var(--ink);
+    padding-bottom:3px;
+  }
+  .hero-scroll svg{width:14px;height:14px; animation:bob 1.8s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(4px);}}
+
+  /* Photo print card */
+  .print-card{
+    background:#fff;
+    padding:14px 14px 54px;
+    border-radius:4px;
+    box-shadow:var(--shadow);
+    transform:rotate(3deg);
+    position:relative;
+    max-width:420px;
+    margin:0 auto;
+    transition:transform .5s cubic-bezier(.2,.8,.2,1);
+  }
+  .print-card:hover{transform:rotate(0deg) translateY(-4px);}
+  .print-card img{border-radius:2px; width:100%; aspect-ratio:4/3; object-fit:cover;}
+  .print-card .cap{
+    position:absolute; left:18px; bottom:14px;
+    font-family:'Caveat',cursive;
+    font-size:1.3rem;
+    color:var(--body);
+  }
+  .washi{
+    position:absolute; top:-14px; left:50%; transform:translateX(-50%) rotate(-4deg);
+    width:110px; height:30px;
+    background:rgba(250,166,33,0.85);
+    box-shadow:0 4px 10px rgba(0,0,0,0.12);
+  }
+
+  /* ---------- Section basics ---------- */
+  section{padding:96px 0;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head h2{font-size:clamp(1.9rem, 3vw, 2.5rem); font-weight:500; margin-top:14px;}
+
+  /* ---------- Manifesto band ---------- */
+  .manifesto{
+    background:var(--beige-wash);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:100px 0;
+  }
+  .manifesto .wrap{max-width:820px; text-align:center;}
+  .manifesto blockquote{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.5rem, 3vw, 2.15rem);
+    color:var(--ink);
+    line-height:1.42;
+    margin:0 0 26px;
+  }
+  .manifesto blockquote span{color:var(--pink); font-style:normal;}
+  .manifesto .sub{
+    font-size:0.86rem; letter-spacing:0.08em; text-transform:uppercase;
+    font-weight:600; color:var(--body);
+  }
+
+  /* ---------- Services (editorial rows, not cards) ---------- */
+  .service-row{
+    display:grid;
+    grid-template-columns:120px 1fr;
+    gap:34px;
+    align-items:start;
+    padding:44px 0;
+    border-top:1px solid var(--line);
+  }
+  .service-row:last-child{border-bottom:1px solid var(--line);}
+  .service-row.alt{grid-template-columns:1fr 120px;}
+  .service-row.alt .drop{order:2;}
+  .service-row.alt .content{order:1; text-align:right;}
+  .service-row.alt .content .icon-row{justify-content:flex-end;}
+  .drop{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:6.2rem;
+    line-height:1;
+  }
+  .drop.c-pink{color:var(--pink);}
+  .drop.c-orange{color:var(--orange);}
+  .drop.c-blue{color:var(--blue);}
+  .content h3{font-size:1.5rem; font-weight:500; margin-bottom:10px;}
+  .content p{max-width:520px; margin:0;}
+  .service-row.alt .content p{margin-left:auto;}
+  .icon-row{display:flex; align-items:center; gap:14px; margin-bottom:14px;}
+  .icon-row svg{width:30px; height:30px;}
+
+  /* ---------- Stat / trust strip ---------- */
+  .trust-strip{
+    display:flex; flex-wrap:wrap;
+    justify-content:space-between;
+    gap:32px;
+    padding-top:16px;
+  }
+  .trust-item{
+    flex:1 1 220px;
+    display:flex; gap:16px; align-items:flex-start;
+    padding:0 24px;
+    border-left:1px solid var(--line);
+  }
+  .trust-item:first-child{border-left:none; padding-left:0;}
+  .trust-item svg{width:26px; height:26px; flex-shrink:0; margin-top:2px;}
+  .trust-item h4{font-family:'Fraunces',serif; font-weight:500; font-size:1.05rem; color:var(--ink); margin:0 0 6px;}
+  .trust-item p{margin:0; font-size:0.92rem;}
+
+  /* ---------- Location tag ---------- */
+  .location{
+    background:var(--ink);
+    color:#EDEAE6;
+    position:relative;
+    overflow:hidden;
+  }
+  .location::before{
+    content:'';
+    position:absolute; left:-120px; bottom:-160px;
+    width:420px; height:420px; border-radius:50%;
+    background:radial-gradient(circle, rgba(0,180,237,0.22), transparent 70%);
+  }
+  .location::after{
+    content:'';
+    position:absolute; right:-140px; top:-160px;
+    width:420px; height:420px; border-radius:50%;
+    background:radial-gradient(circle, rgba(225,82,157,0.2), transparent 70%);
+  }
+  .location .wrap{position:relative; text-align:center; max-width:640px;}
+  .location .eyebrow{color:var(--orange);}
+  .location .eyebrow::before{background:var(--orange);}
+  .tag-card{
+    margin:38px auto 0;
+    background:#FFFEFB;
+    color:var(--ink);
+    max-width:400px;
+    padding:38px 34px 32px;
+    border-radius:14px;
+    position:relative;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.45);
+    transform:rotate(-1.5deg);
+  }
+  .tag-card::before{
+    content:'';
+    position:absolute; top:-26px; left:50%; transform:translateX(-50%);
+    width:2px; height:30px; background:rgba(255,255,255,0.4);
+  }
+  .tag-hole{
+    width:16px; height:16px; border-radius:50%;
+    background:var(--ink);
+    margin:0 auto 18px;
+    border:3px solid var(--beige-wash);
+  }
+  .tag-card h3{font-size:1.5rem; font-weight:500; margin-bottom:12px;}
+  .tag-card p{font-size:0.95rem; margin-bottom:26px;}
+  .tag-card .pin{font-family:'Caveat',cursive; font-size:1.4rem; color:var(--pink); display:block; margin-bottom:4px;}
+  .location .btns{display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-top:30px;}
+
+  /* ---------- Gallery ---------- */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:28px;
+  }
+  .g-card{
+    background:#fff;
+    padding:12px 12px 40px;
+    border-radius:3px;
+    box-shadow:var(--shadow);
+    transition:transform .4s cubic-bezier(.2,.8,.2,1);
+    position:relative;
+  }
+  .g-card:nth-child(1){transform:rotate(-2.5deg);}
+  .g-card:nth-child(2){transform:rotate(1.5deg);}
+  .g-card:nth-child(3){transform:rotate(-1deg);}
+  .g-card:nth-child(4){transform:rotate(2deg);}
+  .g-card:hover{transform:rotate(0deg) translateY(-6px) scale(1.02); z-index:2;}
+  .g-card .frame{
+    aspect-ratio:3/4;
+    border-radius:2px;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .g-card .frame img{width:100%;height:100%;object-fit:cover;}
+  .g-card .cap{
+    font-family:'Caveat',cursive;
+    font-size:1.15rem;
+    color:var(--body);
+    text-align:center;
+    margin-top:12px;
+  }
+  .g-card svg{width:56%; height:56%;}
+
+  .gallery-cta{text-align:center; margin-top:56px;}
+  .gallery-cta p{font-family:'Fraunces',serif; font-style:italic; color:var(--ink); font-size:1.15rem; margin-bottom:20px;}
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--paper);
+    border-top:1px solid var(--line);
+    padding:56px 0 30px;
+  }
+  .footer-top{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:26px; margin-bottom:36px;
+  }
+  .footer-logo img{height:46px;}
+  .footer-tag{font-family:'Caveat',cursive; font-size:1.25rem; color:var(--purple); margin-top:6px;}
+  .social-row{display:flex; gap:12px;}
+  .social-btn{
+    width:44px; height:44px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    border:1.5px solid var(--line);
+    transition:all .3s ease;
+  }
+  .social-btn svg{width:19px;height:19px;}
+  .social-btn:hover{background:var(--pink); border-color:var(--pink); color:#fff; transform:translateY(-3px);}
+  .social-btn.fb:hover{background:var(--blue); border-color:var(--blue);}
+  .dot-strip{display:flex; gap:9px; margin:0 0 26px;}
+  .dot-strip span{width:9px; height:9px; border-radius:50%;}
+  .footer-bottom{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    padding-top:24px; border-top:1px solid var(--line);
+    font-size:0.8rem; color:#9A989C;
+  }
+  .footer-credit{
+    text-align:center;
+    margin-top:18px;
+    font-family:'Montserrat',sans-serif;
+    font-size:0.78rem;
+    color:#B4B1AC;
+    letter-spacing:0.01em;
+  }
+  .footer-credit a{
+    color:#B4B1AC;
+    transition:color .25s ease;
+  }
+  .footer-credit a:hover{color:var(--ink);}
+  .footer-credit .lab{font-weight:700;}
+  .footer-credit .num{font-weight:400;}
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr; gap:56px;}
+    .print-card{max-width:380px; margin-top:10px;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .trust-strip{flex-direction:column;}
+    .trust-item{border-left:none; padding-left:0; border-top:1px solid var(--line); padding-top:24px;}
+    .trust-item:first-child{border-top:none; padding-top:0;}
+  }
+  @media (max-width:760px){
+    .nav-links{
+      position:fixed; inset:0 0 0 auto; top:73px;
+      height:calc(100% - 73px); width:78%; max-width:320px;
+      background:var(--cream); flex-direction:column; align-items:flex-start;
+      padding:36px 30px; gap:26px;
+      transform:translateX(100%); transition:transform .4s ease;
+      border-left:1px solid var(--line);
+    }
+    .nav-links.open{transform:translateX(0);}
+    .nav-toggle{
+      display:flex; flex-direction:column; gap:5px; background:none; border:none;
+      cursor:pointer; padding:8px;
+    }
+    .nav-toggle span{width:22px; height:2px; background:var(--ink);}
+    .nav-cta .btn-outline{display:none;}
+    .service-row, .service-row.alt{grid-template-columns:70px 1fr; text-align:left !important;}
+    .service-row.alt .content{text-align:left;}
+    .service-row.alt .content .icon-row{justify-content:flex-start;}
+    .service-row.alt .drop{order:0;}
+    .service-row.alt .content{order:0;}
+    .service-row.alt .content p{margin-left:0;}
+    .drop{font-size:3.4rem;}
+    .gallery-grid{grid-template-columns:1fr 1fr; gap:18px;}
+  }
+</style>
 </head>
-<body class="font-sans text-brand-gray bg-[#FAFAFA] antialiased">
+<body>
 
-    <nav class="absolute top-0 left-0 w-full z-50 py-6 px-6 md:px-12 flex justify-between items-center bg-white shadow-sm">
-        <div class="w-48 md:w-64">
-            <img src="logo.jpg" alt="Giggles Photography Logo" class="w-full h-auto object-contain">
-        </div>
-        <div class="hidden md:flex space-x-6 text-sm font-semibold tracking-wide">
-            <a href="#location" class="hover:text-brand-green transition-colors">Find Us</a>
-            <a href="#portfolio" class="hover:text-brand-blue transition-colors">Sneak Peek</a>
-        </div>
+<header class="nav">
+  <div class="nav-row wrap">
+    <a href="#top" class="nav-logo"><img src="assets/img/logo.png" alt="Giggles Photography"></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#story">Our Story</a>
+      <a href="#gallery">Sneak Peek</a>
+      <a href="#find-us" class="btn btn-pink">Find Us Today</a>
     </nav>
+    <div class="nav-cta">
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
 
-    <header class="relative w-full min-h-screen flex items-center justify-center overflow-hidden bg-brand-beige/20 pb-12 pt-32">
-        <img src="hero.jpg" 
-             alt="Giggles Studio" 
-             class="absolute inset-0 w-full h-full object-cover opacity-20 object-top">
-        
-        <div class="relative z-10 text-center px-6 max-w-3xl mx-auto">
-            <h1 class="font-display text-5xl md:text-7xl text-brand-purple mb-6 leading-tight">
-                Follow the <span class="text-brand-pink">Giggles.</span>
-            </h1>
-            <p class="text-lg md:text-xl font-light mb-10 text-brand-gray/90">
-                Professional photography that pops up where you are. From playful kids' sessions to timeless family portraits, we make capturing memories effortless, fun, and affordable.
-            </p>
-            
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
-                <a href="https://www.instagram.com/gigglespopupstudio" target="_blank" rel="noopener noreferrer" 
-                   class="flex items-center justify-center w-full sm:w-auto px-8 py-4 bg-brand-pink text-white rounded-full font-semibold hover:bg-[#c9458a] hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
-                    <svg class="w-6 h-6 mr-3" fill="currentColor" viewBox="0 0 24 24">
-                        <path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" />
-                    </svg>
-                    Follow on Instagram
-                </a>
-                
-                <a href="https://www.facebook.com/share/1Fiot33spR/" target="_blank" rel="noopener noreferrer" 
-                   class="flex items-center justify-center w-full sm:w-auto px-8 py-4 bg-brand-blue text-white rounded-full font-semibold hover:bg-[#009bc2] hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
-                    <svg class="w-6 h-6 mr-3" fill="currentColor" viewBox="0 0 24 24">
-                        <path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" />
-                    </svg>
-                    Join us on Facebook
-                </a>
-            </div>
-            
-            <a href="#location" class="inline-block text-brand-gray border-b border-brand-gray hover:text-brand-green hover:border-brand-green transition-colors mt-4">
-                Scroll down to see our current location
-            </a>
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-tag">Bringing the FUN to children's photography</span>
+        <h1>Because one day, you'll wish you had more than <em>phone photos.</em></h1>
+        <p class="lede">Giggles is a pop-up portrait studio that comes to your local shopping centre, with professional lighting, real prints, and a whole lot of silliness. No studio trek, no appointment stress, just a proper photograph you'll still have in twenty years.</p>
+        <div class="hero-ctas">
+          <a href="https://www.instagram.com/gigglespopupstudio/" target="_blank" rel="noopener noreferrer" class="btn btn-pink">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd"/></svg>
+            Follow the Giggles
+          </a>
+          <a href="#find-us" class="hero-scroll">
+            Where are we today?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14m0 0l-6-6m6 6l6-6"/></svg>
+          </a>
         </div>
-    </header>
+      </div>
 
-    <section id="location" class="py-24 px-6 md:px-12 bg-white">
-        <div class="max-w-5xl mx-auto">
-            <div class="text-center mb-10">
-                <h2 class="font-display text-4xl text-brand-green mb-4">Where Are We Now?</h2>
-                <p class="text-lg font-light text-brand-gray/80 max-w-2xl mx-auto">
-                    Our pop-up studio moves around to bring the fun directly to you! Follow us on social media to find out where we are popping up next.
-                </p>
-            </div>
-           
+      <div class="reveal">
+        <div class="print-card">
+          <div class="washi"></div>
+          <img src="assets/img/thesetup.jpg" alt="The Giggles pop-up studio set up in a shopping centre, mid-session">
+          <span class="cap">the pop-up, mid-giggle</span>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <section id="services" class="py-20 px-6 md:px-12 bg-brand-beige/10 text-center">
-        <div class="max-w-4xl mx-auto">
-            <h2 class="font-display text-3xl text-brand-purple mb-10">What We Do</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="p-6 bg-white rounded-2xl shadow-sm">
-                    <h3 class="font-semibold text-lg mb-2 text-brand-pink">Newborns</h3>
-                    <p class="text-sm font-light text-brand-gray/80">Gentle, pure, and timeless captures.</p>
-                </div>
-                <div class="p-6 bg-white rounded-2xl shadow-sm">
-                    <h3 class="font-semibold text-lg mb-2 text-brand-orange">Kids & Siblings</h3>
-                    <p class="text-sm font-light text-brand-gray/80">Silly smiles and sweet moments shared together.</p>
-                </div>
-                <div class="p-6 bg-white rounded-2xl shadow-sm">
-                    <h3 class="font-semibold text-lg mb-2 text-brand-blue">Families</h3>
-                    <p class="text-sm font-light text-brand-gray/80">Fun and beautiful moments with the crew.</p>
-                </div>
-            </div>
+  <!-- MANIFESTO -->
+  <section class="manifesto reveal">
+    <div class="wrap">
+      <blockquote>A phone photo lives in a camera roll with ten thousand others. <span>A Giggles print</span> lives on the fridge, then the hallway wall, then in your kid's hands twenty years from now.</blockquote>
+      <p class="sub">That's the difference between a photo and a memory</p>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">What We Do</span>
+        <h2>Three ways to giggle</h2>
+      </div>
+
+      <div class="service-row reveal">
+        <div class="drop c-pink">N</div>
+        <div class="content">
+          <div class="icon-row">
+            <svg viewBox="0 0 40 40" fill="none" stroke="#E1529D" stroke-width="1.6"><path d="M8 22c0-8 5-14 12-14s12 6 12 14-5 10-12 10S8 30 8 22z"/><circle cx="20" cy="20" r="2" fill="#E1529D" stroke="none"/></svg>
+          </div>
+          <h3>Newborns</h3>
+          <p>Soft light, softer swaddles. Gentle, unhurried sessions that capture that impossibly brief newborn stage before it disappears for good.</p>
         </div>
-    </section>
+      </div>
 
-    <section id="portfolio" class="py-24 px-0 md:px-12 bg-white overflow-hidden">
-        <div class="max-w-7xl mx-auto">
-            <h2 class="font-display text-4xl text-center text-brand-pink mb-2 md:mb-12">Portfolio Sneak Peek</h2>
-            
-            <div class="text-center mb-8 md:hidden text-brand-gray/50 text-sm flex items-center justify-center gap-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-                Swipe to explore
-            </div>
-
-            <div class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-4 px-6 md:px-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible pb-8 md:pb-0">
-                
-                <div class="snap-center shrink-0 w-[85vw] sm:w-[60vw] md:w-auto relative overflow-hidden rounded-xl shadow-md h-72 md:h-80 group">
-                    <img src="newborn.jpg" alt="Newborn Photo" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-in-out">
-                </div>
-                
-                <div class="snap-center shrink-0 w-[85vw] sm:w-[60vw] md:w-auto relative overflow-hidden rounded-xl shadow-md h-72 md:h-80 group">
-                    <img src="kids.jpg" alt="Kids Photo" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-in-out">
-                </div>
-                
-                <div class="snap-center shrink-0 w-[85vw] sm:w-[60vw] md:w-auto relative overflow-hidden rounded-xl shadow-md h-72 md:h-80 group">
-                    <img src="family.jpg" alt="Family Photo" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-in-out">
-                </div>
-
-            </div>
-            
-            <div class="text-center mt-8 md:mt-12">
-                 <a href="https://www.instagram.com/gigglespopupstudio" target="_blank" class="inline-flex items-center text-brand-purple font-semibold hover:text-brand-pink transition-colors">
-                    See more on our Instagram 
-                    <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                 </a>
-            </div>
+      <div class="service-row alt reveal">
+        <div class="drop c-orange">K</div>
+        <div class="content">
+          <div class="icon-row">
+            <svg viewBox="0 0 40 40" fill="none" stroke="#FAA621" stroke-width="1.6"><circle cx="14" cy="16" r="6"/><circle cx="27" cy="16" r="6"/><path d="M6 32c0-6 4-9 8-9s8 3 8 9M17 32c0-6 4-9 8-9s8 3 8 9"/></svg>
+          </div>
+          <h3>Kids &amp; Siblings</h3>
+          <p>Bribery-free, giggle-guaranteed. We chase the real laughs, the missing teeth, the pulled faces: the ones that actually look like your kids.</p>
         </div>
-    </section>
+      </div>
 
-    <footer class="bg-white py-8 px-6 border-t border-gray-100 text-center">
-        <div class="max-w-4xl mx-auto">
-            <p class="text-sm font-light text-brand-gray/60">
-                © <span id="year"></span> Giggles Photography. All rights reserved.
-            </p>
+      <div class="service-row reveal">
+        <div class="drop c-blue">F</div>
+        <div class="content">
+          <div class="icon-row">
+            <svg viewBox="0 0 40 40" fill="none" stroke="#00B4ED" stroke-width="1.6"><circle cx="12" cy="14" r="5"/><circle cx="28" cy="14" r="5"/><circle cx="20" cy="18" r="6"/><path d="M4 33c0-6 4-10 8-10M36 33c0-6-4-10-8-10M11 33c0-6 4-9 9-9s9 3 9 9"/></svg>
+          </div>
+          <h3>Families</h3>
+          <p>The whole crew, wrangled with patience and good humour. Portraits that feel like your family, not a stiff sitting-room lineup.</p>
         </div>
-    </footer>
+      </div>
 
-    <script>
-        document.getElementById('year').textContent = new Date().getFullYear();
+      <div class="trust-strip reveal" style="margin-top:20px;">
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#5C62AC" stroke-width="1.7"><path d="M12 21s-7-4.5-9.5-9C.5 8 2.5 4 6.5 4c2 0 3.5 1 5.5 3 2-2 3.5-3 5.5-3 4 0 6 4 4 8-2.5 4.5-9.5 9-9.5 9z"/></svg>
+          <div><h4>No studio trek</h4><p>We pop up where you already are, no extra trip, no fuss.</p></div>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2FA74E" stroke-width="1.7"><path d="M12 3l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L12 16.9 6.4 20.1l1.4-6.3-4.8-4.3 6.4-.6z"/></svg>
+          <div><h4>Genuinely professional</h4><p>Studio-grade lighting and prints, not a phone-camera reel.</p></div>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#E1529D" stroke-width="1.7"><path d="M4 4h16v12H7l-3 4z"/></svg>
+          <div><h4>Kept, not scrolled past</h4><p>A physical print earns a spot on the wall. A digital file rarely does.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
-    </script>
+  <!-- STORY -->
+  <section id="story" style="background:var(--paper); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="wrap" style="max-width:720px;">
+      <div class="section-head reveal" style="margin-bottom:26px;">
+        <span class="eyebrow">Our Story</span>
+        <h2>Not a piece of paper. A crystallised memory.</h2>
+      </div>
+      <div class="reveal" style="font-size:1.02rem;">
+        <p>Anyone can take a photo. Giggles makes portraits: the kind that get better with age, not worse. What we're really selling isn't an appointment or a print; it's a moment your family will want to hold onto long after the phone that took ten thousand other photos has been replaced twice over.</p>
+        <p>And because we move between shopping centres rather than sitting in one fixed studio, that moment fits into your day instead of demanding a whole one. Wherever we've popped up this week, you'll find us with the lights already on and the giggles already started.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIND US -->
+  <section id="find-us" class="location">
+    <div class="wrap">
+      <span class="eyebrow">Right Now</span>
+      <h2 style="color:#fff; margin-top:14px; font-size:clamp(1.9rem,3vw,2.5rem); font-weight:500;">Find Giggles this week</h2>
+      <p style="max-width:480px; margin:16px auto 0; color:#C9C6C2;">Our pop-up moves centre to centre, so the map changes weekly. The fastest way to find us, plus any current promotions, is straight from the source.</p>
+
+      <div class="tag-card">
+        <div class="tag-hole"></div>
+        <span class="pin">📍 Giggles Location</span>
+        <h3>Check our Instagram highlight</h3>
+        <p>Tap the <strong>Giggles Location</strong> highlight on our Instagram profile for exactly where we're set up today, plus what's coming next.</p>
+        <div class="btns">
+          <a href="https://www.instagram.com/gigglespopupstudio/" target="_blank" rel="noopener noreferrer" class="btn btn-pink">Open Instagram</a>
+        </div>
+      </div>
+
+      <div class="btns" style="margin-top:34px;">
+        <a href="https://www.facebook.com/GigglesPhotographyStudio" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="color:#EDEAE6; border-color:rgba(255,255,255,0.3);">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd"/></svg>
+          Message on Facebook
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Sneak Peek</span>
+        <h2>A peek behind the lens</h2>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="g-card reveal">
+          <div class="frame"><img src="assets/img/hero.jpg" alt="Giggles pop-up studio set up in a shopping centre" loading="lazy"></div>
+          <p class="cap">the set-up</p>
+        </div>
+        <div class="g-card reveal" style="transition-delay:.08s;">
+          <div class="frame"><img src="assets/img/newborn.jpg" alt="Giggling newborn baby portrait" loading="lazy"></div>
+          <p class="cap">newborn giggles</p>
+        </div>
+        <div class="g-card reveal" style="transition-delay:.16s;">
+          <div class="frame"><img src="assets/img/siblingchaos.jpg" alt="Two brothers laughing together in a sibling portrait" loading="lazy"></div>
+          <p class="cap">sibling chaos</p>
+        </div>
+        <div class="g-card reveal" style="transition-delay:.24s;">
+          <div class="frame"><img src="assets/img/familyportraits.jpg" alt="Three siblings smiling together in a family portrait" loading="lazy"></div>
+          <p class="cap">family portraits</p>
+        </div>
+      </div>
+
+      <div class="gallery-cta reveal">
+        <p>The full, ever-growing gallery lives on Instagram.</p>
+        <a href="https://www.instagram.com/gigglespopupstudio/" target="_blank" rel="noopener noreferrer" class="btn btn-pink">See More on Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="manifesto reveal">
+    <div class="wrap">
+      <blockquote>"You did a wonderful job today with photos of my daughter and myself. I've never seen my daughter listen to instructions so well<span>...</span>"</blockquote>
+      <p class="sub">Danielle McDowell, via Facebook</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a href="#top" class="footer-logo"><img src="assets/img/logo.jpg" alt="Giggles Photography"></a>
+        <div class="footer-tag">Bringing the FUN to children's photography</div>
+      </div>
+      <div class="social-row">
+        <a class="social-btn ig" href="https://www.instagram.com/gigglespopupstudio/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd"/></svg>
+        </a>
+        <a class="social-btn fb" href="https://www.facebook.com/GigglesPhotographyStudio" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="dot-strip">
+      <span style="background:var(--pink);"></span>
+      <span style="background:var(--orange);"></span>
+      <span style="background:var(--purple);"></span>
+      <span style="background:var(--blue);"></span>
+      <span style="background:var(--green);"></span>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Giggles Photography. All rights reserved.</span>
+      <span>Pop-up portraits, wherever you are.</span>
+    </div>
+
+    <div class="footer-credit">Powered by <a href="https://www.lab59.com.au" target="_blank" rel="noopener noreferrer"><span class="lab">LAB</span><span class="num">59</span></a></div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // mobile nav
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
 </body>
 </html>
