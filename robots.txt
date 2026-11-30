@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# LAUNCH: add the sitemap line once the live domain is known
+# Sitemap: https://YOUR-DOMAIN/sitemap.xml
